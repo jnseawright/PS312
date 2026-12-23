@@ -1,6 +1,5 @@
 ---
 title: "Political Science 312 Homework 6"
-date: "`r Sys.Date()`"
 output:
   html_document:
     highlight: tango

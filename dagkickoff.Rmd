@@ -2,7 +2,7 @@
 title: "Class Activity: DAG Construction"
 subtitle: "PS 312"
 author: "Jaye Seawright"
-date: "`r Sys.Date()`"
+date: "January 11, 2027"
 output:
   xaringan::moon_reader:
     css: ["default", "default-fonts"]

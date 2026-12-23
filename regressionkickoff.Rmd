@@ -2,7 +2,7 @@
 title: "Regression Kickoff: Social Media & Violence on Jan 6"
 subtitle: "PS 312"
 author: "Jaye Seawright"
-date: "`r Sys.Date()`"
+date: "January 13, 2027"
 output:
   xaringan::moon_reader:
     css: ["default", "default-fonts"]

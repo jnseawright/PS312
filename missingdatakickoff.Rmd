@@ -2,7 +2,7 @@
 title: "Missing Data"
 subtitle: "PS 312"
 author: "Jaye Seawright"
-date: "`r Sys.Date()`"
+date: "February 15, 2027"
 output:
   xaringan::moon_reader:
     css: ["default", "default-fonts"]

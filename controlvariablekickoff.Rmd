@@ -2,7 +2,7 @@
 title: "Choosing Control Variables: DAGs & the Back-Door Criterion"
 subtitle: "PS 312"
 author: "Jaye Seawright"
-date: "`r Sys.Date()`"
+date: "January 20, 2027"
 output:
   xaringan::moon_reader:
     css: ["default", "default-fonts"]
