@@ -4,21 +4,17 @@
 
 [Syllabus](https://jnseawright.github.io/PS312/syllabus.html)
 
-[In-Class Conference Schedule](https://jnseawright.github.io/PS312/conference_schedule.xlsx)
-
 [Discussant Guidance](https://jnseawright.github.io/PS312/discussantguide.pdf)
-
-[In-Class Conference Session Preferences](https://docs.google.com/forms/d/e/1FAIpQLSdDpbmjs1h7By68cRP0XwWLC8LTRX4nqo-daiHldooa34zKQQ/viewform?usp=dialog)
 
 ### Class Sessions
 
-*Thursday, April 2nd: Finding Good Questions in Statistical Social Science*
+*Monday, January 4th: Finding Good Questions in Statistical Social Science*
 
 Before class, read The Effect, Chapters 1-2.
 
 Class activity: We will brainstorm a list of topics that social scientists study, and you will cluster yourselves into groups of 3-5 based on interest in specific topics. Then your job is to find a good quantitative research question connected to that topic. Each student will then send their TA an email describing that question and why they think it will work.
 
-*Tuesday, April 7th: Getting Started with R*
+*Wednesday, January 6th: Getting Started with R*
 
 Before class, read: [Li, Chapters 1-2](InClass/LiCh1and2.pdf)
 
@@ -26,9 +22,9 @@ If you are new to R, work through the [online introduction](https://rpubs.com/od
 
 It may be helpful to have a video introduction; I recommend [this one](https://www.youtube.com/watch?v=eYv_UjKwQ3I).
 
-Class activity:  Get together with your group from last time. Your task is to recreate one of the graphs [this web tutorial](https://rforpoliticalscience.com/2024/04/04/how-to-download-and-graph-the-of-democracy-v-dem-dataset-in-r/), either following its steps exactly or changing one or more of the variables to ask a question from the V-DEM data that interests your group. (Focus on producing a clear, static graph for this assignment.) Each group member should send the resulting image to their TA along with a brief paragraph describing the most difficult part of producing it.
+Class activity:  Get together with your group from last time. Your task is to recreate one of the graphs from [this web tutorial](https://rforpoliticalscience.com/2024/04/04/how-to-download-and-graph-the-of-democracy-v-dem-dataset-in-r/), either following its steps exactly or changing one or more of the variables to ask a question from the V-DEM data that interests your group. (Focus on producing a clear, static graph for this assignment.) Each group member should send the resulting image to their TA along with a brief paragraph describing the most difficult part of producing it.
 
-*Thursday, April 9th: Causation and Causal Inference*
+*Monday, January 11th: Causation and Causal Inference*
 
 Before class, read The Effect, Chapters 5-7.
 
@@ -40,7 +36,7 @@ Class activity: Construct a directed acyclic graph (DAG) representing your ideas
 
 [DAG session kickoff](dagkickoff.html) 
 
-*Tuesday, April 14th: Regression*
+*Wednesday, January 13th: Regression*
 
 Before class, read The Effect, Chapters 4 and 13.
 
@@ -50,7 +46,7 @@ Class activity: How does electoral support for Donald Trump in 2016 relate to th
 
 [Regression session kickoff](regressionkickoff.html) 
 
-*Thursday, April 16th: Choosing Control Variables*
+*Wednesday, January 20th: Choosing Control Variables*
 
 Before class, watch [this video about back-door paths and controls](https://www.youtube.com/watch?v=IajzIKW518M).
 
@@ -58,9 +54,9 @@ Class activity: Elaborate the group's DAG to include appropriate control variabl
 
 [Control variable session activities](controlvariablekickoff.html) 
 
-*Tuesday, April 21st: More Advanced Social-Science Designs*
+*Monday, January 25th: More Advanced Social-Science Designs*
 
-Before class, read The Effect, Chapters 18-21
+Before class, get a quick overview of the ideas in The Effect, Chapters 18-21
 
 Here is [a quick video explanation of the idea of natural experiments in political science](https://www.youtube.com/watch?v=1nt8ATK3s-k). Here is a helpful and short, if a bit older, [video introduction to regression-discontinuity designs](https://www.youtube.com/watch?v=gLAlb78p0Fk), [instrumental variables](https://www.youtube.com/watch?v=J2BMFBMO14o), and [difference-in-differences](https://www.youtube.com/watch?v=XFqFH97bDy4).
 
@@ -68,7 +64,7 @@ Class activity: For your group's research question, choose one of the designs we
 
 [Advanced designs activities](advanceddesignskickoff.html) 
 
-*Thursday, April 23rd: Difference-in-Differences*
+*Wednesday, January 27th: Difference-in-Differences*
 
 Before class, read [https://mixtape.scunning.com/09-difference_in_differences](https://mixtape.scunning.com/09-difference_in_differences)
 
@@ -82,7 +78,7 @@ and explain what you learn! If you need help, you can access the [class help she
 
 [DifinDif activities](didkickoff.html) 
 
-*Tuesday, April 28th: Synthetic Control*
+*Monday, February 1st: Synthetic Control*
 
 Before class, read [https://mixtape.scunning.com/10-synthetic_controls](https://mixtape.scunning.com/10-synthetic_controls).
 
@@ -93,11 +89,11 @@ backsliding? We can study this with a synthetic control design using
 historical data on countries' regimes, and you get to do just that.
 Present graphs and other results to explain your analysis, showing the
 quality of the control before the treatment as well as the size of any
-effect afterwards. If you need resources to help with coding issues, you can access the [class help file on synthetic control analysis in R](https://jnseawright.github.io/PS312/InClass/Synthetic_Control.html). You may also reference [this more detailed and general discussion of of synthetic controls in R](https://www.r-bloggers.com/2023/07/when-numbers-meet-stories-an-introduction-to-the-synthetic-control-method-in-r/).
+effect afterwards. If you need resources to help with coding issues, you can access the [class help file on synthetic control analysis in R](https://jnseawright.github.io/PS312/InClass/Synthetic_Control.html). You may also reference [this more detailed and general discussion of synthetic controls in R](https://www.r-bloggers.com/2023/07/when-numbers-meet-stories-an-introduction-to-the-synthetic-control-method-in-r/).
 
 [Synthetic control activities](syntheticcontrolkickoff.html) 
 
-*Thursday, April 30th: Regression-Discontinuity Designs*
+*Wednesday, February 3rd: Regression-Discontinuity Designs*
 
 Before class, read [https://mixtape.scunning.com/06-regression_discontinuity](https://mixtape.scunning.com/06-regression_discontinuity)
 
@@ -107,7 +103,7 @@ Class activity: Is ideological polarization in the US happening equally on both 
 
 [RDD activities](rddkickoff.html) 
 
-*Tuesday, May 5th: Instrumental Variables Designs*
+*Monday, February 8th: Instrumental Variables Designs*
 
 Before class, read [https://mixtape.scunning.com/07-instrumental_variables](https://mixtape.scunning.com/07-instrumental_variables).
 
@@ -117,11 +113,11 @@ Class activity: Does higher turnout help Democrats, Republicans, both, or neithe
 
 [Instrumental variables activities](instrumentalvariableskickoff.html) 
 
-*Thursday, May 7th: Social Science Transparency Practices*
+*Wednesday, February 10th: Social Science Transparency Practices*
 
 Before class, read Christensen, Garret, Zenan Wang, Elizabeth Levy
 Paluck, Nicholas Swanson, David Birke, Edward Miguel, and Rebecca
-Littman."Open science practices are on the rise: The state of social
+Littman. "Open science practices are on the rise: The state of social
 science (3S) survey." (2020). [https://escholarship.org/uc/item/0hx0207r](https://escholarship.org/uc/item/0hx0207r)
 
 It may also be productive to watch this [reasonably long but very informative talk on open social science](https://www.youtube.com/watch?v=CJ0kPic7fjA).
@@ -135,7 +131,7 @@ format of such documents.
 
 [Transparency activities](transparencykickoff.html) 
 
-*Tuesday, May 12th: Missing Data*
+*Monday, February 15th: Missing Data*
 
 Before class, read [this overview of the problem of missing data.](https://www.publichealth.columbia.edu/research/population-health-methods/missing-data-and-multiple-imputation)
 
@@ -145,7 +141,7 @@ Class activity: Let's look at whether missing data are a problem in the study of
 
 [Missing data activities](missingdatakickoff.html) 
 
-*Thursday, May 14th: Common Pitfalls*
+*Wednesday, February 17th: Common Pitfalls*
 
 Before class, read [this inventory of common mistakes in quantitative research.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9477699/)
 
@@ -153,13 +149,13 @@ You may also find [this related and partially overlapping video about statistica
 
 Class activity: What would it look like for your group project this quarter to make each of the mistakes we've highlighted this week? Describe the worst-case scenario where you would fall into each pitfall, and discuss how you can avoid that. As a group, create a table with three columns: the name of the pitfall, a sketch of the scenario where your project would really be subject to that criticism, and a set of precautions you can take to avoid that. Send this table to each TA together with the names of the group members.
 
-[Pitfalls activities activities](pitfallskickoff.html) 
+[Pitfalls activities](pitfallskickoff.html) 
 
-*Tuesday, May 19th: Writing Quantitative Social Science*
+*Monday, February 22nd: Writing Quantitative Social Science*
 
 Before class, read BOTH [Daniel M Butler, Elin Naurin, and Patrik
-Chberg, "Constituents Ask Female Legislators to do More." *The Journal
-of Politics*. Forthcoming.
+Öhberg, "Constituents Ask Female Legislators to do More." *The Journal
+of Politics* 84 (4): 2278-2282.
 https://doi.org/10.1086/719631](https://doi.org/10.1086/719631)
 
 AND
@@ -176,28 +172,38 @@ genre.
 
 [Writing activities](writingkickoff.html) 
 
-*Thursday, May 21st: In-Class Presentations Day 1*
+*Wednesday, February 24th: Project Workshop*
+
+There is no new reading for today. Bring your group's analysis and a draft of your presentation slides.
+
+Class activity: Work with your group and your TA to get your project ready for presentation. Use the time to finish any remaining analysis, check your figures and tables, and rehearse your talk against the 12-15 minute limit. Before the end of class, each group should send its TA a draft slide outline and a short list of the tasks that remain before your presentation day.
+
+*Monday, March 1st: In-Class Presentations Day 1*
 
 If your group did not present on this day, please send your TA a summary of your participation. This may take three forms. First, if you were a discussant for one of the presentations, you can mention that. Second, if you participated in one or more Q&A sessions, describe your participation. Third, because there may not always be time for everyone to actively speak in every session, you can write a couple of paragraphs discussing what you saw as the strengths and weaknesses of today's presentations.
 
-*Tuesday, May 26th: In-Class Presentations Day 2*
+*Wednesday, March 3rd: In-Class Presentations Day 2*
 
 If your group did not present on this day, please send your TA a summary of your participation. This may take three forms. First, if you were a discussant for one of the presentations, you can mention that. Second, if you participated in one or more Q&A sessions, describe your participation. Third, because there may not always be time for everyone to actively speak in every session, you can write a couple of paragraphs discussing what you saw as the strengths and weaknesses of today's presentations.
 
-*Thursday, May 28th: In-Class Presentations Day 3*
+*Monday, March 8th: In-Class Presentations Day 3*
+
+If your group did not present on this day, please send your TA a summary of your participation. This may take three forms. First, if you were a discussant for one of the presentations, you can mention that. Second, if you participated in one or more Q&A sessions, describe your participation. Third, because there may not always be time for everyone to actively speak in every session, you can write a couple of paragraphs discussing what you saw as the strengths and weaknesses of today's presentations.
+
+*Wednesday, March 10th: In-Class Presentations Day 4*
 
 If your group did not present on this day, please send your TA a summary of your participation. This may take three forms. First, if you were a discussant for one of the presentations, you can mention that. Second, if you participated in one or more Q&A sessions, describe your participation. Third, because there may not always be time for everyone to actively speak in every session, you can write a couple of paragraphs discussing what you saw as the strengths and weaknesses of today's presentations.
 
 ### Labs
 
-*  [Lab 1: Due April 17](https://jnseawright.github.io/PS312/Labs/Lab1.html)
-*  [Lab 2: Due April 24](https://jnseawright.github.io/PS312/Labs/Lab2.html)
-*  [Lab 3: Due May 1](https://jnseawright.github.io/PS312/Labs/Lab3.html)
-*  [Lab 4: Due May 8](https://jnseawright.github.io/PS312/Labs/Lab4.html)
-*  [Lab 5: Due May 15](https://jnseawright.github.io/PS312/Labs/Lab5.html)
-*  [Lab 6: Due May 22](https://jnseawright.github.io/PS312/Labs/Lab6.html)
-*  [Lab 7: Due May 29](https://jnseawright.github.io/PS312/Labs/Lab7.html)
+*  [Lab 1: Due January 22](https://jnseawright.github.io/PS312/Labs/Lab1.html)
+*  [Lab 2: Due January 29](https://jnseawright.github.io/PS312/Labs/Lab2.html)
+*  [Lab 3: Due February 5](https://jnseawright.github.io/PS312/Labs/Lab3.html)
+*  [Lab 4: Due February 12](https://jnseawright.github.io/PS312/Labs/Lab4.html)
+*  [Lab 5: Due February 19](https://jnseawright.github.io/PS312/Labs/Lab5.html)
+*  [Lab 6: Due February 26](https://jnseawright.github.io/PS312/Labs/Lab6.html)
+*  [Lab 7: Due March 5](https://jnseawright.github.io/PS312/Labs/Lab7.html)
 
 ### Gradebook
 
-*  [Gradebook](https://canvas.northwestern.edu/courses/251652/gradebook)
+*  [Gradebook](https://canvas.northwestern.edu/courses/266019/gradebook)

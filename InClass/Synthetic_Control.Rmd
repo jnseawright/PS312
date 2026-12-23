@@ -1,7 +1,7 @@
 ---
 title: "Synthetic Control In-Class Activity PS 312"
 author: "Jaye Seawright"
-date: "April 28, 2026"
+date: "February 1, 2027"
 output: html_document
 ---
 

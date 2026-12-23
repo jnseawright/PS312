@@ -1,7 +1,7 @@
 ---
 title: "Regression In-Class Activity PS 312"
 author: "Jaye Seawright"
-date: "April 14, 2026"
+date: "January 13, 2027"
 output: html_document
 ---
 

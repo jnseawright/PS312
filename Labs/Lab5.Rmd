@@ -23,7 +23,7 @@ library(tidyverse)       # load libraries you always use here
 set.seed(27)             # make random results reproducible
 ```
 
-# Due Date: May 15, 2026
+# Due Date: February 19, 2027
 
 [Submit your lab here.](https://canvas.northwestern.edu/courses/251652/assignments/1730880)
 
