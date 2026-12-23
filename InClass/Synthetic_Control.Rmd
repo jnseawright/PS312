@@ -12,9 +12,10 @@ Start by loading relevant data:
 
 ```{r read data etc}
 vdemeu <- read.csv("https://raw.githubusercontent.com/jnseawright/PS312/refs/heads/main/vdemeu.csv")
-#devtools::install_github("vdeminstitute/vdemdata")
-library(vdemdata)
-vdem2025 <- vdem
+library(tidyverse)
+vdem_world <- read_csv("https://jnseawright.github.io/PS312/Data/qog_std_ts_cleaned.csv")
+vdem_world$country_name <- vdem_world$cname
+
 
 #Remove some variables from vdemeu that don't match the other dataset
 vdemeu$X <- NULL
@@ -25,7 +26,7 @@ vdemeu$accession <- NULL
 brexitcontrols <- unique(vdemeu$country_name)
 
 #Combine the two datasets together
-brexitdata <- rbind(vdemeu, vdem2025[vdem2025$country_name=="United Kingdom",])
+brexitdata <- rbind(vdemeu, vdem_world[vdem_world$country_name=="United Kingdom",])
 
 #Select our relevant time frame
 brexitdata <- brexitdata[brexitdata$year>1993 & brexitdata$year<2022,]

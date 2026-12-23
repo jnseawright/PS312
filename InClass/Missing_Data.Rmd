@@ -9,13 +9,9 @@ Let's look at whether missing data are a problem in the study of democracy and e
 
 Start by loading relevant data:
 
-```{r read data etc}
+```{r qog_load}
 library(tidyverse)
-library(devtools)
-#install_github("ropengov/rqog")
-library(rqog)
-#Download the QOG data:
-qog_standard <- read_qog(which_data="standard", data_type = "time-series")
+qog_standard <- read_csv("https://jnseawright.github.io/PS312/Data/qog_std_ts_cleaned.csv")
 ```
 
 You can consult [the very long codebook](https://www.qogdata.pol.gu.se/data/codebook_std_jan26.pdf) for these data. It's immediately apparent that a lot of variables are included. There may in fact be too many for your computer to handle missingness during our class period. So your first task is to choose a set of variables for the model you want to estimate in the end. You need a measure of the outcome (democracy), the cause (economic development), and any control variables.
