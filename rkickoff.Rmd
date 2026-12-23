@@ -24,7 +24,7 @@ library(tidyverse)
 2. **Setup Check:** R, RStudio, and the packages we need
 3. **Live Demo:** Loading V-Dem and making a graph
 4. **Graph Critique:** What makes a clear static graph?
-5. **Core Graded Activity:** Recreate a graph from the V-Dem tutorial
+5. **Core Graded Activity:** Recreate and adapt one of today's graphs
 6. **Wrap-Up:** Troubleshooting habits and what's next
 
 **Goal:** Move from "I installed R" to "I can load a real political-science dataset and produce a clear, honest graph from it."
@@ -182,9 +182,9 @@ vdem %>%
 
 ---
 
-## The Tutorial's Question, as a Static Graph
+## A Second Question: Civil Society and Democracy
 
-The tutorial asks how **civil society consultation** relates to **democracy**. Its animated version runs through every year. A static version for the latest year looks like this:
+Do governments that consult **civil society** score higher on **democracy**? Here is a cross-national snapshot for the most recent year in the data:
 
 ```{r cso, eval=FALSE}
 vdem %>%
@@ -241,16 +241,17 @@ ggsave("our_vdem_graph.png", width = 8, height = 5, dpi = 300)
 class: inverse, center, middle
 
 # 5. Core Graded Activity
-### Recreate a Graph from the V-Dem Tutorial
+### Recreate and Adapt One of Today's Graphs
 
 ---
 
 ## Instructions (from Syllabus)
 
-Get together with your group from Monday. **Recreate one of the graphs from [this web tutorial](https://rforpoliticalscience.com/2024/04/04/how-to-download-and-graph-the-of-democracy-v-dem-dataset-in-r/)**, either following its steps exactly or changing one or more of the variables to ask a question from the V-Dem data that interests your group.
+Get together with your group from Monday. **Recreate one of the graphs from today's slides**, either following the code exactly or changing one or more of the variables to ask a question from the V-Dem data that interests your group.
 
-- **Focus on producing a clear, static graph.** You can skip the animation steps.
+- **Focus on producing a clear, static graph.**
 - Use the checklist from the last slide.
+- For help with R and `ggplot`, see [this R tutorial for political science](https://www.williamfranko.com/post/rtutorial/).
 
 **Each group member sends the resulting image to their TA, along with a brief paragraph describing the most difficult part of producing it.**
 

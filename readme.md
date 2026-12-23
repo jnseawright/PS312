@@ -24,7 +24,7 @@ If you are new to R, work through the [online introduction](https://rpubs.com/od
 
 It may be helpful to have a video introduction; I recommend [this one](https://www.youtube.com/watch?v=eYv_UjKwQ3I).
 
-Class activity:  Get together with your group from last time. Your task is to recreate one of the graphs from [this web tutorial](https://rforpoliticalscience.com/2024/04/04/how-to-download-and-graph-the-of-democracy-v-dem-dataset-in-r/), either following its steps exactly or changing one or more of the variables to ask a question from the V-DEM data that interests your group. (Focus on producing a clear, static graph for this assignment.) Each group member should send the resulting image to their TA along with a brief paragraph describing the most difficult part of producing it.
+Class activity:  Get together with your group from last time. Your task is to recreate one of the graphs from [today's kickoff slides](rkickoff.html), either following its steps exactly or changing one or more of the variables to ask a question from the V-DEM data that interests your group. (Focus on producing a clear, static graph for this assignment.) For help with R and with making graphs in `ggplot`, see [this R tutorial for political science](https://www.williamfranko.com/post/rtutorial/). Each group member should send the resulting image to their TA along with a brief paragraph describing the most difficult part of producing it.
 
 [Getting started with R activities](rkickoff.html) 
 
@@ -52,7 +52,7 @@ Class activity: How does electoral support for Donald Trump in 2016 relate to th
 
 *Wednesday, January 20th: Choosing Control Variables*
 
-Before class, watch [this video about back-door paths and controls](https://www.youtube.com/watch?v=IajzIKW518M).
+Before class, read The Effect, Chapter 8, and watch [this video about back-door paths and controls](https://www.youtube.com/watch?v=IajzIKW518M).
 
 Class activity: Elaborate the group's DAG to include appropriate control variables. Show at least three variables that make sense as confounders. Each student should send the DAG to their TA. Include as well an explanation for why one of the variables meets the definition of a confounder; also explain why one variable the group chose not to include does not meet that definition.
 
@@ -60,7 +60,7 @@ Class activity: Elaborate the group's DAG to include appropriate control variabl
 
 *Monday, January 25th: More Advanced Social-Science Designs*
 
-Before class, get a quick overview of the ideas in The Effect, Chapters 18-21
+Before class, get a quick overview of the ideas in The Effect, Chapters 18-20 and 22
 
 Here is [a quick video explanation of the idea of natural experiments in political science](https://www.youtube.com/watch?v=1nt8ATK3s-k). Here is a helpful and short, if a bit older, [video introduction to regression-discontinuity designs](https://www.youtube.com/watch?v=gLAlb78p0Fk), [instrumental variables](https://www.youtube.com/watch?v=J2BMFBMO14o), and [difference-in-differences](https://www.youtube.com/watch?v=XFqFH97bDy4).
 
@@ -70,7 +70,7 @@ Class activity: For your group's research question, choose one of the designs we
 
 *Wednesday, January 27th: Difference-in-Differences*
 
-Before class, read [https://mixtape.scunning.com/09-difference_in_differences](https://mixtape.scunning.com/09-difference_in_differences)
+Before class, read [https://mixtape.scunning.com/09-difference_in_differences](https://mixtape.scunning.com/09-difference_in_differences) and [https://mixtape.scunning.com/10-complex_diff_in_diff](https://mixtape.scunning.com/10-complex_diff_in_diff)
 
 I also recommend video explanations of [basic difference-in-differences](https://www.youtube.com/watch?v=95HxUdn-BJg), [parallel trends](https://www.youtube.com/watch?v=ihIWuC6ULjo), and [difference-in-differences with staggered treatments](https://www.youtube.com/watch?v=hu2nDbnpALA).
 
@@ -84,7 +84,7 @@ and explain what you learn! If you need help, you can access the [class help she
 
 *Monday, February 1st: Synthetic Control*
 
-Before class, read [https://mixtape.scunning.com/10-synthetic_controls](https://mixtape.scunning.com/10-synthetic_controls).
+Before class, read [https://mixtape.scunning.com/11-synthetic_control](https://mixtape.scunning.com/11-synthetic_control).
 
 Here is [a helpful and thorough video introduction to synthetic controls](https://www.youtube.com/watch?v=vmx3R8emVjQ).
 
@@ -194,9 +194,6 @@ If your group did not present on this day, please send your TA a summary of your
 
 If your group did not present on this day, please send your TA a summary of your participation. This may take three forms. First, if you were a discussant for one of the presentations, you can mention that. Second, if you participated in one or more Q&A sessions, describe your participation. Third, because there may not always be time for everyone to actively speak in every session, you can write a couple of paragraphs discussing what you saw as the strengths and weaknesses of today's presentations.
 
-*Wednesday, March 10th: In-Class Presentations Day 4*
-
-If your group did not present on this day, please send your TA a summary of your participation. This may take three forms. First, if you were a discussant for one of the presentations, you can mention that. Second, if you participated in one or more Q&A sessions, describe your participation. Third, because there may not always be time for everyone to actively speak in every session, you can write a couple of paragraphs discussing what you saw as the strengths and weaknesses of today's presentations.
 
 ### Labs
 

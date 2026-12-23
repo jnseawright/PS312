@@ -34,7 +34,7 @@ To warm up, we'll work through a regression example with the **January 6 defen
 
 ```{r load-data, echo=TRUE}
 # Read the data (adjust path if needed)
-df_raw <- read_csv("data/final_merged_data.csv")
+df_raw <- read_csv("https://jnseawright.github.io/PS312/Data/final_merged_data.csv")
 
 # Quick look at the variables we care about
 df_raw %>%

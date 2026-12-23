@@ -4,7 +4,7 @@
     <title>Regression‑Discontinuity Designs</title>
     <meta charset="utf-8" />
     <meta name="author" content="Jaye Seawright" />
-    <meta name="date" content="2026-04-22" />
+    <meta name="date" content="2026-12-23" />
     <script src="rddkickoff_files/header-attrs-2.30/header-attrs.js"></script>
     <link href="rddkickoff_files/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="rddkickoff_files/remark-css-0.0.1/default-fonts.css" rel="stylesheet" />
@@ -23,7 +23,7 @@ class: center, middle, inverse, title-slide
 ### Jaye Seawright
 ]
 .date[
-### 2026-04-22
+### 2026-12-23
 ]
 
 ---
@@ -173,7 +173,7 @@ library(rdrobust)
 # Step 2: Load U.S. House election results (MIT ElEction Lab data 1976-2024)
 # ----------------------------------------------------------------------
 # Data source: MIT Election Data and Science Lab
-elections_raw &lt;- read_csv("data/house1976-2024.csv")
+elections_raw &lt;- read_csv("https://jnseawright.github.io/PS312/Data/house1976-2024.csv")
 
 # ----------------------------------------------------------------------
 # Step 3: Download DW-NOMINATE scores (VoteView)
@@ -294,8 +294,8 @@ summary(rdd_results)
 ## Eff. Number of Obs.             387          423
 ## Order est. (p)                    1            1
 ## Order bias  (q)                   2            2
-## BW est. (h)                   2.817        2.817
-## BW bias (b)                   4.863        4.863
+## BW est. (h)                   2.819        2.819
+## BW bias (b)                   4.867        4.867
 ## rho (h/b)                     0.579        0.579
 ## Unique Obs.                    1478         1498
 ## 
@@ -303,7 +303,7 @@ summary(rdd_results)
 ##                    Point    Robust Inference
 ##                 Estimate         z     P&gt;|z|      [ 95% C.I. ]       
 ## ---------------------------------------------------------------------
-##      RD Effect    -0.071    -1.474     0.140    [-0.212 , 0.030]     
+##      RD Effect    -0.071    -1.475     0.140    [-0.212 , 0.030]     
 ## =====================================================================
 ```
 
@@ -464,7 +464,7 @@ c(Half = coef_half, Optimal = coef_optimal, Double = coef_double)
 
 ```
 ##        Half     Optimal      Double 
-## -0.19446454 -0.07105618 -0.02751491
+## -0.19431876 -0.07103669 -0.02758100
 ```
 
 If the estimate changes dramatically with the bandwidth, the result may be fragile. A stable estimate across reasonable bandwidths is reassuring.

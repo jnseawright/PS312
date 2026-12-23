@@ -126,7 +126,7 @@ You've seen the code that loads the data and runs the IV. Now we put the instrum
 The dataset `rainfallections.csv` contains county‑level election returns, battleground status, and weather for U.S. presidential elections from 1948 to 2000.
 
 ```{r}
-iv_data <- read_csv("data/rainfallelections.csv")
+iv_data <- read_csv("https://jnseawright.github.io/PS312/Data/rainfallelections.csv")
 
 # Keep relevant variables and remove missing
 iv_clean <- iv_data %>%

@@ -55,7 +55,7 @@ library(tidyr)
 library(knitr)
 library(kableExtra)
 
-data_path <- file.path("data", "CK1994.csv")
+data_path <- "https://jnseawright.github.io/PS312/Data/CK1994.csv"
 ck <- read.csv(data_path, na.strings = c(".", ""))   # missing values are coded as "."
 
 ck <- ck %>%

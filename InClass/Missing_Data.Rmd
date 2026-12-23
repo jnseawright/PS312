@@ -14,7 +14,7 @@ library(tidyverse)
 qog_standard <- read_csv("https://jnseawright.github.io/PS312/Data/qog_std_ts_cleaned.csv")
 ```
 
-You can consult [the very long codebook](https://www.qogdata.pol.gu.se/data/codebook_std_jan26.pdf) for these data. It's immediately apparent that a lot of variables are included. There may in fact be too many for your computer to handle missingness during our class period. So your first task is to choose a set of variables for the model you want to estimate in the end. You need a measure of the outcome (democracy), the cause (economic development), and any control variables.
+You can consult [the very long codebook](https://jnseawright.github.io/PS312/Data/qog_std_ts_codebook.pdf) for these data. It's immediately apparent that a lot of variables are included. There may in fact be too many for your computer to handle missingness during our class period. So your first task is to choose a set of variables for the model you want to estimate in the end. You need a measure of the outcome (democracy), the cause (economic development), and any control variables.
 
 In addition, select a handful of variables you think might be usefully related to the variables in your model in terms of providing information about their values when there is missingness.
 
