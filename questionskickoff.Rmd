@@ -19,7 +19,7 @@ knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
 ## Today's Roadmap
 
 1. **Hook & Activation:** Viable question or not? A quick poll
-2. **Core Concepts:** What makes a question *viable*, and what makes it *good*
+2. **Core Concepts:** What makes a question viable, and what makes it good
 3. **Question Sharpening:** From a topic to a testable question (worked example)
 4. **Topic Brainstorm & Group Formation:** Find the people you'll work with all quarter
 5. **Core Graded Activity:** Your question, sent to your TA
@@ -76,16 +76,16 @@ class: inverse, center, middle
 
 ---
 
-## What Makes a *Viable* Statistical Research Question?
+## What Makes a Viable Statistical Research Question?
 
 1. **Can be made specific:** You can name the variables, the units, and the time and place.
-2. **Isn't purely normative:** Data can tell us what *is* and what *causes* what, not what *ought* to be.
-3. **Can be made measurable:** There is (or could be) a reasonable way to score each case.
+2. **Isn't purely normative:** Data can tell us what is and what causes what, not what ought to be.
+3. **Can be made measurable:** There needs to be a reasonable way to score each case.
 4. **More than just a few relevant cases exist:** Statistics needs variation across many units.
 
 ---
 
-## What Makes a *Good* Statistical Research Question?
+## What Makes a Good Statistical Research Question?
 
 1. **Might be surprising:** If everyone already knows the answer, the study adds little.
 2. **Has broader implications:** The answer matters for theory, policy, or how citizens understand politics.
@@ -134,9 +134,9 @@ I'll use a project from my own research, which we'll keep returning to this quar
 - **Unit of analysis:** Individual defendant
 - **Data:** Court records, coded by a research team
 
-**Viable?** Specific ✓  Not purely normative ✓  Measurable ✓  Many cases ✓
+**Viable?** Let's evaluate
 
-**Good?** Could be surprising (maybe posting substitutes for acting), has implications for platform regulation, and later in the quarter we'll ask which designs could make the causal claim credible.
+**Good?** Let's evaluate
 
 ---
 
@@ -175,7 +175,7 @@ class: inverse, center, middle
 
 1. **Brainstorm (5 minutes):** Call out topics social scientists study. We'll build a list on the board.
 2. **Cluster (5 minutes):** We'll merge similar topics into a handful of clusters.
-3. **Move (5 minutes):** Go stand with the cluster that interests you most. Clusters split into **groups of 3–5**.
+3. **Move (5 minutes):** Go stand with the cluster that interests you most. Clusters split into groups of 3–5.
 4. **Meet (10 minutes):** Exchange names and contact information, then compare your sharpening ladders.
 
 **This is your group for the whole quarter:** labs, in-class activities, and the final presentation.
