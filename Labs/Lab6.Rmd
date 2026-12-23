@@ -25,7 +25,7 @@ set.seed(27)             # make random results reproducible
 
 # Due Date: February 26, 2027
 
-[Submit your lab here.](https://canvas.northwestern.edu/courses/251652/assignments/1730881)
+[Submit your lab here.](https://canvas.northwestern.edu/courses/266019/assignments/1876568)
 
 ### Answer Your Main Question
 

@@ -1,0 +1,279 @@
+---
+title: "Getting Started with R: Graphing Democracy"
+subtitle: "PS 312"
+author: "Jaye Seawright"
+date: "`r Sys.Date()`"
+output:
+  xaringan::moon_reader:
+    css: ["default", "default-fonts"]
+    nature:
+      highlightStyle: github
+      highlightLines: true
+      countIncrementalSlides: false
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE,
+                      fig.width = 8, fig.height = 4.5, dpi = 150)
+library(tidyverse)
+library(vdemdata)
+```
+
+## Today's Roadmap
+
+1. **Hook & Activation:** Spot the bug
+2. **Setup Check:** R, RStudio, and the packages we need
+3. **Live Demo:** Loading V-Dem and making a graph
+4. **Graph Critique:** What makes a clear static graph?
+5. **Core Graded Activity:** Recreate a graph from the V-Dem tutorial
+6. **Wrap-Up:** Troubleshooting habits and what's next
+
+**Goal:** Move from "I installed R" to "I can load a real political-science dataset and produce a clear, honest graph from it."
+
+---
+
+class: inverse, center, middle
+
+# 1. Hook & Activation
+### Spot the Bug
+
+---
+
+## What's Wrong With Each Line?
+
+Each line below fails, or quietly gives the wrong answer. Work with a neighbor.
+
+```{r bugs, eval=FALSE}
+Library(tidyverse)                                  # 1
+
+mean(vdem$v2x_polyarchy                             # 2
+
+filter(vdem, country_name == "united states")       # 3
+
+mean(vdem$v2x_libdem)                               # 4
+
+ggplot(vdem, aes(x = year, y = v2x_polyarchy)) +
+  geom_point                                        # 5
+```
+
+---
+
+## The Bugs
+
+1. **Capitalization:** R is case-sensitive. It's `library()`, not `Library()`.
+2. **Unclosed parenthesis:** R waits for more input (the `+` prompt in the console). Close it, or press Esc and retype.
+3. **Silent failure:** No error, just zero rows. V-Dem calls the country `"United States of America"`. Always check that your filter returned something!
+4. **Missing values:** The result is `NA` because some country-years have no score. Use `mean(vdem$v2x_libdem, na.rm = TRUE)`.
+5. **Missing parentheses on a function:** It's `geom_point()`, not `geom_point`.
+
+> **Lesson:** Most R problems are spelling, capitalization, parentheses, or data that isn't what you assumed.
+
+---
+
+class: inverse, center, middle
+
+# 2. Setup Check
+
+---
+
+## Install Once, Load Every Session
+
+```{r install, eval=FALSE}
+# Install once (this may take a few minutes)
+install.packages(c("tidyverse", "devtools"))
+devtools::install_github("vdeminstitute/vdemdata")
+
+# Load every time you start a new R session
+library(tidyverse)
+library(vdemdata)
+```
+
+- **Installing** downloads a package to your computer. **Loading** makes it available right now.
+- If `install_github()` fails, raise your hand. A TA will help you get unstuck.
+
+---
+
+class: inverse, center, middle
+
+# 3. Live Demo
+### Loading V-Dem and Making a Graph
+
+---
+
+## Load the Data and Look Around
+
+```{r load}
+vdem <- vdemdata::vdem
+dim(vdem)
+
+vdem %>%
+  select(country_name, year, v2x_polyarchy, v2x_libdem) %>%
+  filter(country_name == "Mexico", year >= 2018) %>%
+  head()
+```
+
+---
+
+## Finding Variables
+
+V-Dem has thousands of variables with cryptic names. The `vdemdata` package helps you search them:
+
+```{r find, eval=FALSE}
+find_var("polyarchy")      # search variable names and labels by keyword
+var_info("v2x_polyarchy")  # codebook information on one variable
+```
+
+The [V-Dem codebook](https://v-dem.net/data/the-v-dem-dataset/) is the authoritative source on what each measure means and how it was constructed.
+
+---
+
+## A First Attempt
+
+```{r first-attempt}
+ggplot(vdem, aes(x = year, y = v2x_polyarchy)) +
+  geom_point()
+```
+
+---
+
+## What's Wrong With That Graph?
+
+- Tens of thousands of overlapping points: we can't see any one country
+- No title, so we don't know what question the graph answers
+- The axis label is a variable name, not something a reader understands
+- No source
+
+**Fix:** Pick a question, keep only the data that answers it, and label everything.
+
+---
+
+## A Better Graph: One Question, Clearly Answered
+
+```{r better, eval=FALSE}
+countries <- c("United States of America", "Hungary", "India", "Brazil")
+
+vdem %>%
+  filter(country_name %in% countries, year >= 1990) %>%
+  ggplot(aes(x = year, y = v2x_polyarchy, color = country_name)) +
+  geom_line(linewidth = 1) +
+  labs(title = "Electoral democracy since 1990",
+       subtitle = "V-Dem Electoral Democracy Index (0 = least, 1 = most democratic)",
+       x = NULL, y = "Electoral democracy index", color = NULL,
+       caption = "Source: V-Dem, via the vdemdata R package") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+---
+
+```{r better-out, echo=FALSE}
+countries <- c("United States of America", "Hungary", "India", "Brazil")
+
+vdem %>%
+  filter(country_name %in% countries, year >= 1990) %>%
+  ggplot(aes(x = year, y = v2x_polyarchy, color = country_name)) +
+  geom_line(linewidth = 1) +
+  labs(title = "Electoral democracy since 1990",
+       subtitle = "V-Dem Electoral Democracy Index (0 = least, 1 = most democratic)",
+       x = NULL, y = "Electoral democracy index", color = NULL,
+       caption = "Source: V-Dem, via the vdemdata R package") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+---
+
+## The Tutorial's Question, as a Static Graph
+
+The tutorial asks how **civil society consultation** relates to **democracy**. Its animated version runs through every year. A static version for the latest year looks like this:
+
+```{r cso, eval=FALSE}
+vdem %>%
+  filter(year == max(year)) %>%
+  ggplot(aes(x = v2cscnsult, y = v2x_polyarchy)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm") +
+  labs(title = "Do governments that consult civil society score higher on democracy?",
+       x = "CSO consultation (higher = more consultation)",
+       y = "Electoral democracy index",
+       caption = "Source: V-Dem, via the vdemdata R package. Each point is a country.") +
+  theme_minimal()
+```
+
+---
+
+```{r cso-out, echo=FALSE}
+vdem %>%
+  filter(year == max(year)) %>%
+  ggplot(aes(x = v2cscnsult, y = v2x_polyarchy)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm") +
+  labs(title = "Do governments that consult civil society score higher on democracy?",
+       x = "CSO consultation (higher = more consultation)",
+       y = "Electoral democracy index",
+       caption = "Source: V-Dem, via the vdemdata R package. Each point is a country.") +
+  theme_minimal()
+```
+
+---
+
+class: inverse, center, middle
+
+# 4. Graph Critique
+### What Makes a Clear Static Graph?
+
+---
+
+## Checklist for a Clear Static Graph
+
+- [ ] **A title that states the question or the finding**
+- [ ] **Axis labels a non-expert understands**, with the scale if it isn't obvious
+- [ ] **Only the data needed** to answer the question (no wall of overlapping points)
+- [ ] **A legend only when needed**, placed where it doesn't hide data
+- [ ] **A source caption**
+- [ ] **Readable when pasted into an email:** save it at a sensible size
+
+```{r save, eval=FALSE}
+ggsave("our_vdem_graph.png", width = 8, height = 5, dpi = 300)
+```
+
+---
+
+class: inverse, center, middle
+
+# 5. Core Graded Activity
+### Recreate a Graph from the V-Dem Tutorial
+
+---
+
+## Instructions (from Syllabus)
+
+Get together with your group from Monday. **Recreate one of the graphs from [this web tutorial](https://rforpoliticalscience.com/2024/04/04/how-to-download-and-graph-the-of-democracy-v-dem-dataset-in-r/)**, either following its steps exactly or changing one or more of the variables to ask a question from the V-Dem data that interests your group.
+
+- **Focus on producing a clear, static graph.** You can skip the animation steps.
+- Use the checklist from the last slide.
+
+**Each group member sends the resulting image to their TA, along with a brief paragraph describing the most difficult part of producing it.**
+
+---
+
+## Reminders
+
+- **Stuck?** Try three different things to fix your problem. If that doesn't work, stop and get help from me or a TA.
+- Before asking, check spelling, capitalization, and parentheses, and search for your exact error message.
+- Due by the end of class (or as specified by your TA).
+
+---
+
+class: inverse, center, middle
+
+# 6. Wrap-Up
+
+---
+
+## What Happens Next
+
+- **Monday:** Causation and Causal Inference. Read *The Effect*, Chapters 5–7.
+- **Lab 1 (due Friday, January 22):** State your group's causal question and review the existing literature.
+
+> Today's skills (load data, filter it, graph it clearly) are the foundation for every activity this quarter.

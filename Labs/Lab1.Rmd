@@ -25,7 +25,7 @@ set.seed(27)             # make random results reproducible
 
 # Due Date: January 22, 2027
 
-[Submit your lab here.](https://canvas.northwestern.edu/courses/251652/assignments/1730849)
+[Submit your lab here.](https://canvas.northwestern.edu/courses/266019/assignments/1876563)
 
 Working together as a group, please answer the following questions. Each group member should submit a copy, but it is okay for the writing to be the same across group members.
 

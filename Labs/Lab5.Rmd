@@ -25,7 +25,7 @@ set.seed(27)             # make random results reproducible
 
 # Due Date: February 19, 2027
 
-[Submit your lab here.](https://canvas.northwestern.edu/courses/251652/assignments/1730880)
+[Submit your lab here.](https://canvas.northwestern.edu/courses/266019/assignments/1876567)
 
 ### How Big Is Your Causal Effect?
 

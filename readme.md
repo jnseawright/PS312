@@ -14,6 +14,8 @@ Before class, read The Effect, Chapters 1-2.
 
 Class activity: We will brainstorm a list of topics that social scientists study, and you will cluster yourselves into groups of 3-5 based on interest in specific topics. Then your job is to find a good quantitative research question connected to that topic. Each student will then send their TA an email describing that question and why they think it will work.
 
+[Research question activities](questionskickoff.html) 
+
 *Wednesday, January 6th: Getting Started with R*
 
 Before class, read: [Li, Chapters 1-2](InClass/LiCh1and2.pdf)
@@ -23,6 +25,8 @@ If you are new to R, work through the [online introduction](https://rpubs.com/od
 It may be helpful to have a video introduction; I recommend [this one](https://www.youtube.com/watch?v=eYv_UjKwQ3I).
 
 Class activity:  Get together with your group from last time. Your task is to recreate one of the graphs from [this web tutorial](https://rforpoliticalscience.com/2024/04/04/how-to-download-and-graph-the-of-democracy-v-dem-dataset-in-r/), either following its steps exactly or changing one or more of the variables to ask a question from the V-DEM data that interests your group. (Focus on producing a clear, static graph for this assignment.) Each group member should send the resulting image to their TA along with a brief paragraph describing the most difficult part of producing it.
+
+[Getting started with R activities](rkickoff.html) 
 
 *Monday, January 11th: Causation and Causal Inference*
 
