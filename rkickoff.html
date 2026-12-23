@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+  <head>
+    <title>Getting Started with R: Graphing Democracy</title>
+    <meta charset="utf-8" />
+    <meta name="author" content="Jaye Seawright" />
+    <meta name="date" content="2026-12-23" />
+    <script src="rkickoff_files/header-attrs-2.30/header-attrs.js"></script>
+    <link href="rkickoff_files/remark-css-0.0.1/default.css" rel="stylesheet" />
+    <link href="rkickoff_files/remark-css-0.0.1/default-fonts.css" rel="stylesheet" />
+  </head>
+  <body>
+    <textarea id="source">
+class: center, middle, inverse, title-slide
+
+.title[
+# Getting Started with R: Graphing Democracy
+]
+.subtitle[
+## PS 312
+]
+.author[
+### Jaye Seawright
+]
+.date[
+### 2026-12-23
+]
+
+---
+
+
+
+
+## Today's Roadmap
+
+1. **Hook &amp; Activation:** Spot the bug
+2. **Setup Check:** R, RStudio, and the packages we need
+3. **Live Demo:** Loading V-Dem and making a graph
+4. **Graph Critique:** What makes a clear static graph?
+5. **Core Graded Activity:** Recreate a graph from the V-Dem tutorial
+6. **Wrap-Up:** Troubleshooting habits and what's next
+
+**Goal:** Move from "I installed R" to "I can load a real political-science dataset and produce a clear, honest graph from it."
+
+---
+
+class: inverse, center, middle
+
+# 1. Hook &amp; Activation
+### Spot the Bug
+
+---
+
+## What's Wrong With Each Line?
+
+Each line below fails, or quietly gives the wrong answer. Work with a neighbor.
+
+
+``` r
+Library(tidyverse)                                  # 1
+
+mean(vdem$v2x_polyarchy                             # 2
+
+filter(vdem, cname == "united states")       # 3
+
+mean(vdem$v2x_libdem)                               # 4
+
+ggplot(vdem, aes(x = year, y = v2x_polyarchy)) +
+  geom_point                                        # 5
+```
+
+---
+
+## The Bugs
+
+1. **Capitalization:** R is case-sensitive. It's `library()`, not `Library()`.
+2. **Unclosed parenthesis:** R waits for more input (the `+` prompt in the console). Close it, or press Esc and retype.
+3. **Silent failure:** No error, just zero rows. V-Dem calls the country `"United States of America"`. Always check that your filter returned something!
+4. **Missing values:** The result is `NA` because some country-years have no score. Use `mean(vdem$v2x_libdem, na.rm = TRUE)`.
+5. **Missing parentheses on a function:** It's `geom_point()`, not `geom_point`.
+
+&gt; **Lesson:** Most R problems are spelling, capitalization, parentheses, or data that isn't what you assumed.
+
+---
+
+class: inverse, center, middle
+
+# 2. Setup Check
+
+---
+
+## Install Once, Load Every Session
+
+
+``` r
+# Install once (this may take a few minutes)
+install.packages(c("devtools"))
+library(devtools)
+devtools::install_github("vdeminstitute/vdemdata")
+
+# Do this every time you need VDem data
+library(vdemdata)
+```
+
+- **Installing** downloads a package to your computer. **Loading** makes it available right now.
+- If `install_github()` fails, raise your hand. A TA will help you get unstuck.
+
+---
+
+class: inverse, center, middle
+
+# 3. Live Demo
+### Loading V-Dem and Making a Graph
+
+---
+
+## Load the Data and Look Around
+
+
+``` r
+vdem &lt;- vdemdata::vdem
+dim(vdem)
+```
+
+```
+## [1] 28092  4618
+```
+
+``` r
+vdem %&gt;%
+  select(country_name, year, v2x_polyarchy, v2x_libdem) %&gt;%
+  filter(country_name == "Mexico", year &gt;= 2018) %&gt;%
+  head()
+```
+
+```
+##   country_name year v2x_polyarchy v2x_libdem
+## 1       Mexico 2018         0.675      0.452
+## 2       Mexico 2019         0.684      0.428
+## 3       Mexico 2020         0.664      0.406
+## 4       Mexico 2021         0.624      0.371
+## 5       Mexico 2022         0.584      0.330
+## 6       Mexico 2023         0.548      0.302
+```
+
+---
+
+## Finding Variables
+
+V-Dem has thousands of variables with cryptic names. The `vdemdata` package helps you search them:
+
+
+``` r
+find_var("polyarchy")      # search variable names and labels by keyword
+var_info("vdem_polyarchy")  # codebook information on one variable
+```
+
+The [V-Dem codebook](https://v-dem.net/data/the-v-dem-dataset/) is the authoritative source on what each measure means and how it was constructed.
+
+---
+
+## A First Attempt
+
+
+``` r
+ggplot(vdem, aes(x = year, y = v2x_polyarchy)) +
+  geom_point()
+```
+
+![](rkickoff_files/figure-html/first-attempt-1.png)&lt;!-- --&gt;
+
+---
+
+## What's Wrong With That Graph?
+
+- Tens of thousands of overlapping points: we can't see any one country
+- No title, so we don't know what question the graph answers
+- The axis label is a variable name, not something a reader understands
+- No source
+
+**Fix:** Pick a question, keep only the data that answers it, and label everything.
+
+---
+
+## A Better Graph: One Question, Clearly Answered
+
+
+``` r
+countries &lt;- c("United States of America", "Hungary", "India", "Brazil")
+
+vdem %&gt;%
+  filter(country_name %in% countries, year &gt;= 1990) %&gt;%
+  ggplot(aes(x = year, y = v2x_polyarchy, color = country_name)) +
+  geom_line(linewidth = 1) +
+  labs(title = "Electoral democracy since 1990",
+       subtitle = "V-Dem Electoral Democracy Index (0 = least, 1 = most democratic)",
+       x = NULL, y = "Electoral democracy index", color = NULL,
+       caption = "Source: V-Dem, via the vdemdata R package") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+---
+
+![](rkickoff_files/figure-html/better-out-1.png)&lt;!-- --&gt;
+
+---
+
+## The Tutorial's Question, as a Static Graph
+
+The tutorial asks how **civil society consultation** relates to **democracy**. Its animated version runs through every year. A static version for the latest year looks like this:
+
+
+``` r
+vdem %&gt;%
+  filter(year == max(year)) %&gt;%
+  ggplot(aes(x = v2cscnsult, y = v2x_polyarchy)) +
+  geom_point(alpha = 0.6) +
+  geom_smooth(method = "lm") +
+  labs(title = "Do governments that consult civil society score higher on democracy?",
+       x = "CSO consultation (higher = more consultation)",
+       y = "Electoral democracy index",
+       caption = "Source: V-Dem, via the vdemdata R package. Each point is a country.") +
+  theme_minimal()
+```
+
+---
+
+![](rkickoff_files/figure-html/cso-out-1.png)&lt;!-- --&gt;
+
+---
+
+class: inverse, center, middle
+
+# 4. Graph Critique
+### What Makes a Clear Static Graph?
+
+---
+
+## Checklist for a Clear Static Graph
+
+- [ ] **A title that states the question or the finding**
+- [ ] **Axis labels a non-expert understands**, with the scale if it isn't obvious
+- [ ] **Only the data needed** to answer the question (no wall of overlapping points)
+- [ ] **A legend only when needed**, placed where it doesn't hide data
+- [ ] **A source caption**
+- [ ] **Readable when pasted into an email:** save it at a sensible size
+
+
+``` r
+ggsave("our_vdem_graph.png", width = 8, height = 5, dpi = 300)
+```
+
+---
+
+class: inverse, center, middle
+
+# 5. Core Graded Activity
+### Recreate a Graph from the V-Dem Tutorial
+
+---
+
+## Instructions (from Syllabus)
+
+Get together with your group from Monday. **Recreate one of the graphs from [this web tutorial](https://rforpoliticalscience.com/2024/04/04/how-to-download-and-graph-the-of-democracy-v-dem-dataset-in-r/)**, either following its steps exactly or changing one or more of the variables to ask a question from the V-Dem data that interests your group.
+
+- **Focus on producing a clear, static graph.** You can skip the animation steps.
+- Use the checklist from the last slide.
+
+**Each group member sends the resulting image to their TA, along with a brief paragraph describing the most difficult part of producing it.**
+
+---
+
+## Reminders
+
+- **Stuck?** Try three different things to fix your problem. If that doesn't work, stop and get help from me or a TA.
+- Before asking, check spelling, capitalization, and parentheses, and search for your exact error message.
+- Due by the end of class (or as specified by your TA).
+
+---
+
+class: inverse, center, middle
+
+# 6. Wrap-Up
+
+---
+
+## What Happens Next
+
+- **Monday:** Causation and Causal Inference. Read *The Effect*, Chapters 5–7.
+- **Lab 1 (due Friday, January 22):** State your group's causal question and review the existing literature.
+
+&gt; Today's skills (load data, filter it, graph it clearly) are the foundation for every activity this quarter.
+    </textarea>
+<style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
+<script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+<script>var slideshow = remark.create({
+  "highlightStyle": "github",
+  "highlightLines": true,
+  "countIncrementalSlides": false
+});
+if (window.HTMLWidgets) slideshow.on('afterShowSlide', function (slide) {
+  window.dispatchEvent(new Event('resize'));
+});
+(function(d) {
+  var s = d.createElement("style"), r = d.querySelector(".remark-slide-scaler");
+  if (!r) return;
+  s.type = "text/css"; s.innerHTML = "@page {size: " + r.style.width + " " + r.style.height +"; }";
+  d.head.appendChild(s);
+})(document);
+
+(function(d) {
+  var el = d.getElementsByClassName("remark-slides-area");
+  if (!el) return;
+  var slide, slides = slideshow.getSlides(), els = el[0].children;
+  for (var i = 1; i < slides.length; i++) {
+    slide = slides[i];
+    if (slide.properties.continued === "true" || slide.properties.count === "false") {
+      els[i - 1].className += ' has-continuation';
+    }
+  }
+  var s = d.createElement("style");
+  s.type = "text/css"; s.innerHTML = "@media print { .has-continuation { display: none; } }";
+  d.head.appendChild(s);
+})(document);
+// delete the temporary CSS (for displaying all slides initially) when the user
+// starts to view slides
+(function() {
+  var deleted = false;
+  slideshow.on('beforeShowSlide', function(slide) {
+    if (deleted) return;
+    var sheets = document.styleSheets, node;
+    for (var i = 0; i < sheets.length; i++) {
+      node = sheets[i].ownerNode;
+      if (node.dataset["target"] !== "print-only") continue;
+      node.parentNode.removeChild(node);
+    }
+    deleted = true;
+  });
+})();
+// add `data-at-shortcutkeys` attribute to <body> to resolve conflicts with JAWS
+// screen reader (see PR #262)
+(function(d) {
+  let res = {};
+  d.querySelectorAll('.remark-help-content table tr').forEach(tr => {
+    const t = tr.querySelector('td:nth-child(2)').innerText;
+    tr.querySelectorAll('td:first-child .key').forEach(key => {
+      const k = key.innerText;
+      if (/^[a-z]$/.test(k)) res[k] = t;  // must be a single letter (key)
+    });
+  });
+  d.body.setAttribute('data-at-shortcutkeys', JSON.stringify(res));
+})(document);
+(function() {
+  "use strict"
+  // Replace <script> tags in slides area to make them executable
+  var scripts = document.querySelectorAll(
+    '.remark-slides-area .remark-slide-container script'
+  );
+  if (!scripts.length) return;
+  for (var i = 0; i < scripts.length; i++) {
+    var s = document.createElement('script');
+    var code = document.createTextNode(scripts[i].textContent);
+    s.appendChild(code);
+    var scriptAttrs = scripts[i].attributes;
+    for (var j = 0; j < scriptAttrs.length; j++) {
+      s.setAttribute(scriptAttrs[j].name, scriptAttrs[j].value);
+    }
+    scripts[i].parentElement.replaceChild(s, scripts[i]);
+  }
+})();
+(function() {
+  var links = document.getElementsByTagName('a');
+  for (var i = 0; i < links.length; i++) {
+    if (/^(https?:)?\/\//.test(links[i].getAttribute('href'))) {
+      links[i].target = '_blank';
+    }
+  }
+})();
+// adds .remark-code-has-line-highlighted class to <pre> parent elements
+// of code chunks containing highlighted lines with class .remark-code-line-highlighted
+(function(d) {
+  const hlines = d.querySelectorAll('.remark-code-line-highlighted');
+  const preParents = [];
+  const findPreParent = function(line, p = 0) {
+    if (p > 1) return null; // traverse up no further than grandparent
+    const el = line.parentElement;
+    return el.tagName === "PRE" ? el : findPreParent(el, ++p);
+  };
+
+  for (let line of hlines) {
+    let pre = findPreParent(line);
+    if (pre && !preParents.includes(pre)) preParents.push(pre);
+  }
+  preParents.forEach(p => p.classList.add("remark-code-has-line-highlighted"));
+})(document);</script>
+
+<script>
+slideshow._releaseMath = function(el) {
+  var i, text, code, codes = el.getElementsByTagName('code');
+  for (i = 0; i < codes.length;) {
+    code = codes[i];
+    if (code.parentNode.tagName !== 'PRE' && code.childElementCount === 0) {
+      text = code.textContent;
+      if (/^\\\((.|\s)+\\\)$/.test(text) || /^\\\[(.|\s)+\\\]$/.test(text) ||
+          /^\$\$(.|\s)+\$\$$/.test(text) ||
+          /^\\begin\{([^}]+)\}(.|\s)+\\end\{[^}]+\}$/.test(text)) {
+        code.outerHTML = code.innerHTML;  // remove <code></code>
+        continue;
+      }
+    }
+    i++;
+  }
+};
+slideshow._releaseMath(document);
+</script>
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+(function () {
+  var script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src  = 'https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML';
+  if (location.protocol !== 'file:' && /^https?:/.test(script.src))
+    script.src  = script.src.replace(/^https?:/, '');
+  document.getElementsByTagName('head')[0].appendChild(script);
+})();
+</script>
+  </body>
+</html>
